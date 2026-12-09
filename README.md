@@ -163,5 +163,8 @@ RHEL AMIs from image builder may use `ec2-user` or `cloud-user`).
   composer-cli, about 4 minutes; RHEL 10.3 with image-builder, about 3 minutes). Image builder wrote
   `fips=1` into each image's boot entry (RHEL 9 also `boot=LABEL=boot` for its separate `/boot`).
   `setup-aws-import.sh` and `import-ami.sh` created private, UEFI-preferred, ENA, IMDSv2-only gp3
-  AMIs from both images in about 8 minutes each. First-boot verification of EC2 instances with
-  `verify-fips-instance.sh` is pending.
+  AMIs from both images in about 8 minutes each. EC2 instances launched from both AMIs (UEFI boot,
+  NVMe, 100 GB root grown automatically) passed every `verify-fips-instance.sh` check on their
+  first and only boot: `fips=1` on the kernel command line, `fips_enabled=1`, FIPS crypto policy,
+  initramfs FIPS checks done, OpenSSL FIPS provider active, MD5 refused, ECDSA/RSA host keys only,
+  0 failed units, cloud-init done, SELinux enforcing.
