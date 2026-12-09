@@ -1,0 +1,15 @@
+# RHEL 10 AWS AMI disk image with FIPS mode enabled from first boot.
+#
+# customizations.fips = true makes image builder put fips=1 on the kernel command line and set the
+# FIPS crypto policy inside the image, before it ever boots. The ami image type already includes
+# cloud-init: the blueprint adds no users and no login credentials, logins come from cloud-init and
+# the EC2 key pair. No distro pin: image builder builds the release the build VM runs (RHEL 10).
+#
+# Build it with build-fips-ami.sh on a FIPS-enabled RHEL 10 build VM (see README.md).
+
+name = "rhel10-fips-ami"
+description = "RHEL 10 AWS AMI disk image with FIPS mode enabled from first boot"
+version = "0.0.1"
+
+[customizations]
+fips = true
